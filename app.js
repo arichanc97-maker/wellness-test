@@ -1,4 +1,12 @@
-const SETTINGS={openChatUrl:"https://open.kakao.com/o/sImN56Fi",storageKey:"wellness-dna-v2"};
+
+// 이전 배포본의 서비스 워커와 캐시를 제거해 최신 파일이 바로 표시되도록 합니다.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(registrations => registrations.forEach(registration => registration.unregister())).catch(()=>{});
+}
+if ('caches' in window) {
+  caches.keys().then(keys => Promise.all(keys.map(key => caches.delete(key)))).catch(()=>{});
+}
+const SETTINGS={openChatUrl:"https://open.kakao.com/o/sImN56Fi",storageKey:"wellness-dna-v6"};
 const PRODUCTS = {
   omega3:{name:"뉴트리 마린 오메가-3",url:"https://wj6s6.app.goo.gl/AZdMX8",tag:"기본 건강",desc:"균형 잡힌 지방산 섭취를 고려하는 생활 루틴에 활용할 수 있는 제품입니다."},
   doublex:{name:"더블엑스",url:"https://wj6s6.app.goo.gl/WfA2g5",tag:"종합 영양",desc:"비타민과 미네랄을 포함한 기본 영양 루틴을 구성할 때 활용하기 좋은 제품입니다."},
@@ -175,7 +183,7 @@ function buildResult(){
  $("resultEmoji").textContent=r.title.split(" ")[0];$("resultTitle").textContent=stripEmoji(r.title);$("resultSummary").textContent=r.summary;
  $("secondaryType").textContent=`함께 나타난 보조 유형 · ${stripEmoji(sr.title)}`;
  $("resultDate").textContent=new Intl.DateTimeFormat("ko-KR",{year:"numeric",month:"long",day:"numeric"}).format(new Date());
- const scoreGrid=$("scoreGrid");scoreGrid.innerHTML="";Object.entries(scores).forEach(([k,v])=>{const item=document.createElement("div");item.className="score-item";item.innerHTML=`<span class="score-label">${DIM_LABELS[k]}</span><span class="score-track"><span class="score-fill" style="width:${v}%"></span></span><strong class="score-num">${v}</strong>`;scoreGrid.appendChild(item)});
+ const scoreGrid=$("scoreGrid");scoreGrid.innerHTML="";Object.entries(scores).forEach(([k,v])=>{const item=document.createElement("div");item.className="score-row";item.innerHTML=`<span class="score-label">${DIM_LABELS[k]}</span><span class="score-track" role="img" aria-label="${DIM_LABELS[k]} ${v}점"><span class="score-fill"></span></span><strong class="score-value">${v}</strong>`;scoreGrid.appendChild(item);requestAnimationFrame(()=>requestAnimationFrame(()=>{item.querySelector(".score-fill").style.width=`${v}%`}))});
  fillList("strengthList",r.strengths);fillList("focusList",r.focus);
  const routines=$("routineList");routines.innerHTML="";r.routine.forEach(([time,copy],i)=>{const d=document.createElement("div");d.className="routine-card";d.innerHTML=`<span>ROUTINE 0${i+1}</span><h3>${time}</h3><p>${copy}</p>`;routines.appendChild(d)});
  const products=$("productList");products.innerHTML="";r.productKeys.forEach(key=>{const p=PRODUCTS[key];if(!p)return;const d=document.createElement("div");d.className="product-card";d.innerHTML=`<span class="product-tag">${p.tag}</span><h3>${p.name}</h3><p>${p.desc}</p><button class="btn btn-secondary" data-chat>추천 이유 물어보기</button>`;products.appendChild(d)});
@@ -187,5 +195,4 @@ async function shareResult(){const title=latestResult?.title||"나의 웰니스 
 function restore(){try{const state=JSON.parse(localStorage.getItem(SETTINGS.storageKey));if(state&&Array.isArray(state.answers)&&state.answers.some(v=>v!==null)){current=Math.min(state.current||0,QUESTIONS.length-1);answers=state.answers;startQuiz(false)}}catch(e){}}
 $("startBtn").onclick=()=>startQuiz(true);$("prevBtn").onclick=previous;$("restartBtn").onclick=()=>startQuiz(true);$("exitQuizBtn").onclick=confirmExit;$("retryBtn").onclick=()=>startQuiz(true);$("shareBtn").onclick=shareResult;$("printBtn").onclick=()=>window.print();document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=openChat);
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$("quizView").classList.contains('active'))confirmExit()});
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 restore();

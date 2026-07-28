@@ -1,39 +1,28 @@
-# Wellness DNA 배포용 정적 웹사이트
+# Wellness DNA v4 — GitHub Pages 배포본
 
-## 바로 확인하기
-로컬에서 단순히 `index.html`을 더블클릭해도 테스트는 실행됩니다. 다만 PWA 캐시와 공유 링크는 웹서버에 배포했을 때 정상 동작합니다.
+## 업로드
+이 폴더 안의 파일을 GitHub 저장소 최상단(root)에 전부 업로드하세요.
 
-## 권장 배포 방법
-### Netlify
-1. 이 폴더 전체를 Netlify의 Deploy 화면에 드래그합니다.
-2. 생성된 주소를 원하는 이름으로 변경합니다.
-3. 공유 기능이 실제 웹주소를 포함해 동작합니다.
+- index.html
+- styles.css
+- app.js
+- icon.svg
+- og-cover.png
+- robots.txt
+- 404.html
+- sw.js
 
-### GitHub Pages
-1. 저장소에 이 폴더의 파일을 업로드합니다.
-2. Settings → Pages → Deploy from a branch를 선택합니다.
-3. HTTPS 주소로 접속합니다.
+서비스 워커를 사용하지 않으므로 이전 버전처럼 캐시 때문에 화면이 고정되는 문제가 없습니다.
 
-## 수정 위치
-- 카카오 오픈채팅 링크: `assets/app.js` 상단 `SETTINGS.openChatUrl`
-- 질문: `assets/app.js`의 `QUESTIONS`
-- 결과 유형: `assets/app.js`의 `RESULTS`
-- 제품명·설명: `assets/app.js`의 `PRODUCTS`
-- 색상·디자인: `assets/styles.css` 상단 CSS 변수
+## 배포 후 확인
+GitHub 저장소 → Actions → Pages build and deployment가 초록색 체크가 된 후 접속하세요.
 
-## 포함 기능
-- 20문항 / 10개 결과 유형 / 보조 유형
-- 7개 영역 점수
-- 답변 자동 저장 및 새로고침 복구
-- 모바일 최적화 및 키보드 접근성
-- 카카오 오픈채팅 연결
-- Web Share API 및 클립보드 대체 동작
-- 인쇄/PDF 전용 레이아웃
-- PWA manifest 및 오프라인 캐시
-- 의료 정보 면책 문구
+## GitHub 아이디를 변경한 경우
+`index.html`에서 아래 두 주소를 새 주소로 바꾸세요.
 
-## 운영 전 권장 사항
-- 개인 도메인 연결
-- OG 대표 이미지 추가
-- 개인정보를 수집하는 기능을 추가할 경우 개인정보처리방침 작성
-- Google Analytics 또는 Meta Pixel을 사용할 경우 동의 배너와 정책 검토
+- og:url
+- og:image
+
+예: `https://새아이디.github.io/wellness-test/`
+
+기존 저장소의 `manifest.webmanifest`는 남아 있어도 무방하지만, 새 파일을 전부 덮어올리는 것을 권장합니다.
