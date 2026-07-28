@@ -1,0 +1,10 @@
+{
+  "name": "나의 웰니스 DNA 테스트",
+  "short_name": "웰니스 DNA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f3",
+  "theme_color": "#143b31",
+  "description": "생활습관 기반 웰니스 밸런스 테스트",
+  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
